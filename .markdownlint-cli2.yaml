@@ -1,0 +1,11 @@
+config:
+  default: true
+  MD013: false        # line length: prose and tables are not wrapped
+  MD024:
+    siblings_only: true
+  MD033:
+    allowed_elements: [br, details, summary]
+ignores:
+  - "**/node_modules/**"
+  - "**/bin/**"
+  - "**/obj/**"

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <!-- Plugin and Core code stay on C# 7.3 so they compile identically for net462 and netstandard2.0. -->
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <Authors>Haïthem Ben Ayoub</Authors>
+    <Copyright>Copyright (c) 2022-2026 Haïthem Ben Ayoub</Copyright>
+  </PropertyGroup>
+</Project>

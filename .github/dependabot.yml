@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /src/plugins
+    schedule:
+      interval: monthly
+    groups:
+      test-stack:
+        patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "NSubstitute"]
+    ignore:
+      # xunit.runner.visualstudio 3.x and later no longer support net462.
+      - dependency-name: xunit.runner.visualstudio
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

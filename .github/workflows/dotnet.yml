@@ -1,0 +1,70 @@
+name: dotnet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/plugins/**"
+      - ".github/workflows/dotnet.yml"
+  pull_request:
+    paths:
+      - "src/plugins/**"
+      - ".github/workflows/dotnet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  SOLUTION: src/plugins/PowerPlatform.Samples.Plugins.sln
+
+jobs:
+  build-and-core-tests:
+    name: Build all projects, test Core (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      # net462 projects compile on Linux through Microsoft.NETFramework.ReferenceAssemblies.
+      - name: Build (Release, warnings as errors)
+        run: dotnet build "$SOLUTION" -c Release
+
+      - name: Test SDK-free logic (net8.0)
+        run: >-
+          dotnet test src/plugins/PowerPlatform.Samples.Plugins.Core.Tests
+          -c Release --no-build --logger "trx;LogFileName=core-tests.trx"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: core-test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore
+
+  plugin-tests-net462:
+    name: Plugin orchestration tests (.NET Framework 4.6.2, Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      # Runs both test projects; PowerPlatform.Samples.Plugins.Tests executes on
+      # .NET Framework, i.e. the same runtime family as the Dataverse sandbox.
+      - name: Test all projects
+        run: dotnet test src/plugins/PowerPlatform.Samples.Plugins.sln -c Release --logger "trx;LogFileName=tests.trx"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windows-test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore

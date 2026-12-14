@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Deployable Dataverse plugin assembly.
+    Dataverse runs classic plugin assemblies in a .NET Framework 4.6.2 sandbox,
+    so this project targets net462 only. See docs/adr/0002-plugin-build-and-test-strategy.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <RootNamespace>PowerPlatform.Samples.Plugins</RootNamespace>
+    <AssemblyName>PowerPlatform.Samples.Plugins</AssemblyName>
+  </PropertyGroup>
+
+  <!--
+    Dataverse requires a strong-named assembly for classic plugin registration.
+    The key pair is generated locally (see README) and never committed; builds
+    without the key produce an unsigned assembly that is fine for tests and CI.
+  -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\PluginKey.snk')">
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PluginKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SDK-free logic compiled into this assembly: Dataverse does not load side-by-side dependencies of a classic plugin assembly. -->
+    <Compile Include="..\PowerPlatform.Samples.Plugins.Core\**\*.cs" Exclude="..\PowerPlatform.Samples.Plugins.Core\obj\**;..\PowerPlatform.Samples.Plugins.Core\bin\**" LinkBase="Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

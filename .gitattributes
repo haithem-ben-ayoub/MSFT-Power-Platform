@@ -1,0 +1,18 @@
+# Normalise line endings; keep Windows-only files in CRLF.
+* text=auto eol=lf
+*.sln text eol=crlf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Binary formats
+*.png  binary
+*.jpg  binary
+*.snk  binary
+*.msapp binary
+*.zip  binary
+
+# GitHub Linguist: documentation and HTML samples should not drive the
+# repository language statistics.
+docs/** linguist-documentation
+*.md linguist-documentation
+src/integrations/**/samples/** linguist-documentation

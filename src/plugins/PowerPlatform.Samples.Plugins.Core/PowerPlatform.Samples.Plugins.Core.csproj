@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SDK-free decision logic for the Dataverse plugins.
+    It has no package dependency, so it can be unit-tested on any platform
+    (net8.0 test project) and compiled into the net462 plugin assembly as linked
+    source files. Dataverse does not load extra assemblies next to a classic
+    plugin assembly, which is why the plugin links the sources instead of
+    referencing this project.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>PowerPlatform.Samples.Plugins.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>
